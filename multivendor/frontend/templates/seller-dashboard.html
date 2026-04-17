@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Seller Dashboard — MultiVendor{% endblock %}
+
+{% block content %}
+<!-- Dashboard Header -->
+<div class="section-header animate-in">
+    <h2><i class="bi bi-speedometer2 me-2" style="color: var(--success);"></i>Seller Dashboard</h2>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4 animate-in">
+    <div class="col-md-3 col-6">
+        <div class="dashboard-stat">
+            <div class="stat-value text-gradient" id="statShops">0</div>
+            <div class="stat-label">Shops</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="dashboard-stat">
+            <div class="stat-value text-gradient-accent" id="statProducts">0</div>
+            <div class="stat-label">Products</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="dashboard-stat">
+            <div class="stat-value" style="color: var(--warning);" id="statOrders">0</div>
+            <div class="stat-label">Orders</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="dashboard-stat">
+            <div class="stat-value" style="color: var(--success);" id="statRevenue">0</div>
+            <div class="stat-label">Revenue (Rs.)</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Quick Actions -->
+    <div class="col-md-6 animate-in stagger-1">
+        <div class="card-custom h-100">
+            <div class="card-body">
+                <h4 style="font-weight: 700; margin-bottom: 1rem;">
+                    <i class="bi bi-plus-circle me-2" style="color: var(--success);"></i>Quick Actions
+                </h4>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="/create-shop-page/" class="btn btn-primary-custom">
+                        <i class="bi bi-shop me-1"></i> Create Shop
+                    </a>
+                    <a href="/create-product-page/" class="btn btn-success-custom">
+                        <i class="bi bi-plus-lg me-1"></i> Add Product
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Add Product -->
+    <div class="col-md-6 animate-in stagger-2">
+        <div class="card-custom h-100">
+            <div class="card-body">
+                <h4 style="font-weight: 700; margin-bottom: 1rem;">
+                    <i class="bi bi-box-seam me-2" style="color: var(--accent);"></i>Quick Add Product
+                </h4>
+                <form id="addProductForm" enctype="multipart/form-data">
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <select id="shopSelect" class="form-select form-select-custom" required></select>
+                        </div>
+                        <div class="col-6">
+                            <input type="text" id="productName" class="form-control form-control-custom"
+                                placeholder="Product name" required>
+                        </div>
+                        <div class="col-6">
+                            <input type="number" step="0.01" id="productPrice" class="form-control form-control-custom"
+                                placeholder="Price" required>
+                        </div>
+                        <div class="col-6">
+                            <input type="number" id="productStock" class="form-control form-control-custom"
+                                placeholder="Stock" required>
+                        </div>
+                        <div class="col-6">
+                            <input type="file" id="productImage" class="form-control form-control-custom"
+                                accept="image/*">
+                        </div>
+                        <div class="col-12">
+                            <textarea id="productDescription" class="form-control form-control-custom"
+                                placeholder="Description (optional)" rows="2"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success-custom w-100">
+                                <i class="bi bi-plus-lg me-1"></i> Add Product
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div id="productMessage" class="mt-2"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shops List -->
+<div class="mt-5 animate-in">
+    <div class="section-header">
+        <h3><i class="bi bi-shop me-2" style="color: var(--primary);"></i>Your Shops</h3>
+    </div>
+    <div id="sellerShops"></div>
+</div>
+
+<!-- Products Grid -->
+<div class="mt-5 animate-in">
+    <div class="section-header">
+        <h3><i class="bi bi-grid me-2" style="color: var(--accent);"></i>Your Products</h3>
+    </div>
+    <div class="row g-3" id="sellerProducts"></div>
+</div>
+
+<!-- Seller Orders -->
+<div class="mt-5 animate-in">
+    <div class="section-header">
+        <h3><i class="bi bi-receipt me-2" style="color: var(--warning);"></i>Orders for Your Products</h3>
+    </div>
+    <div id="sellerOrders"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/seller.js"></script>
+{% endblock %}

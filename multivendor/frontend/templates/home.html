@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block title %}MultiVendor — Premium Marketplace{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section animate-in">
+    <h1>Discover, Shop & Sell</h1>
+    <p>A premium multivendor marketplace where buyers find amazing products and sellers grow their business.</p>
+    <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap" style="position: relative; z-index: 1;">
+        <a href="/products-page/" class="btn btn-primary-custom btn-lg">
+            <i class="bi bi-bag me-1"></i> Browse Products
+        </a>
+        <a href="/register-page/" class="btn btn-outline-custom btn-lg" id="heroGetStarted">
+            <i class="bi bi-arrow-right me-1"></i> Get Started
+        </a>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mt-5 g-4">
+    <!-- Buyers Card -->
+    <div class="col-md-4 animate-in stagger-1">
+        <a href="/products-page/" class="feature-card">
+            <div class="card-custom">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon feature-icon-buyer mx-auto">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+                    <h4 class="card-title">For Buyers</h4>
+                    <p class="card-text">Explore products from multiple sellers, add to cart, apply coupons, and place
+                        orders effortlessly.</p>
+                    <span class="btn btn-primary-custom mt-2">Shop Now →</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Sellers Card -->
+    <div class="col-md-4 animate-in stagger-2">
+        <a href="/register-page/" class="feature-card" id="sellerFeatureCard">
+            <div class="card-custom">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon feature-icon-seller mx-auto">
+                        <i class="bi bi-shop"></i>
+                    </div>
+                    <h4 class="card-title">For Sellers</h4>
+                    <p class="card-text">Create your own shop, list products with images, manage inventory, and track
+                        orders from your dashboard.</p>
+                    <span class="btn btn-success-custom mt-2">Start Selling →</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Admin Card -->
+    <div class="col-md-4 animate-in stagger-3">
+        <a href="/login-page/" class="feature-card" id="adminFeatureCard">
+            <div class="card-custom">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon feature-icon-admin mx-auto">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4 class="card-title">For Admins</h4>
+                    <p class="card-text">Manage all users, products, shops, orders, and coupons from the powerful admin
+                        panel.</p>
+                    <span class="btn btn-accent-custom mt-2">Admin Panel →</span>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- How It Works -->
+<div class="mt-5 pt-4">
+    <div class="text-center mb-4">
+        <h2 class="text-gradient">How It Works</h2>
+        <p style="color: var(--text-secondary);">Get started in just a few steps</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-3 text-center animate-in stagger-1">
+            <div class="feature-icon mx-auto"
+                style="background: rgba(108, 92, 231, 0.1); color: var(--primary-light); width: 48px; height: 48px; font-size: 1.2rem;">
+                1</div>
+            <h6 class="mt-3" style="font-weight: 600;">Register</h6>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Create your account as a buyer or seller</p>
+        </div>
+        <div class="col-md-3 text-center animate-in stagger-2">
+            <div class="feature-icon mx-auto"
+                style="background: rgba(0, 184, 148, 0.1); color: var(--success); width: 48px; height: 48px; font-size: 1.2rem;">
+                2</div>
+            <h6 class="mt-3" style="font-weight: 600;">Browse</h6>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Explore products from multiple vendors</p>
+        </div>
+        <div class="col-md-3 text-center animate-in stagger-3">
+            <div class="feature-icon mx-auto"
+                style="background: rgba(0, 206, 201, 0.1); color: var(--accent); width: 48px; height: 48px; font-size: 1.2rem;">
+                3</div>
+            <h6 class="mt-3" style="font-weight: 600;">Add to Cart</h6>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Pick your favorites and manage your cart</p>
+        </div>
+        <div class="col-md-3 text-center animate-in stagger-1">
+            <div class="feature-icon mx-auto"
+                style="background: rgba(116, 185, 255, 0.1); color: var(--info); width: 48px; height: 48px; font-size: 1.2rem;">
+                4</div>
+            <h6 class="mt-3" style="font-weight: 600;">Checkout</h6>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Place your order with optional coupons</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Update home page links based on login state
+    document.addEventListener("DOMContentLoaded", function () {
+        const role = localStorage.getItem("user_role");
+        const token = localStorage.getItem("access");
+
+        if (token && role === 'seller') {
+            const sellerCard = document.getElementById('sellerFeatureCard');
+            if (sellerCard) {
+                sellerCard.href = '/seller-dashboard/';
+                sellerCard.querySelector('.btn').textContent = 'Go to Dashboard →';
+            }
+        }
+
+        if (token && role === 'admin') {
+            const adminCard = document.getElementById('adminFeatureCard');
+            if (adminCard) {
+                adminCard.href = '/admin/';
+                adminCard.querySelector('.btn').textContent = 'Open Admin →';
+            }
+        }
+
+        if (token) {
+            const heroBtn = document.getElementById('heroGetStarted');
+            if (heroBtn) {
+                if (role === 'seller') {
+                    heroBtn.href = '/seller-dashboard/';
+                    heroBtn.innerHTML = '<i class="bi bi-speedometer2 me-1"></i> Dashboard';
+                } else if (role === 'buyer') {
+                    heroBtn.href = '/cart-page/';
+                    heroBtn.innerHTML = '<i class="bi bi-cart3 me-1"></i> View Cart';
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

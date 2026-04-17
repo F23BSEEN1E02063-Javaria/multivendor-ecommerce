@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Products — MultiVendor{% endblock %}
+
+{% block content %}
+<div class="section-header animate-in">
+    <h2><i class="bi bi-grid me-2" style="color: var(--primary);"></i>Products</h2>
+</div>
+
+<div class="search-bar animate-in">
+    <input type="text" id="searchInput" class="form-control form-control-custom"
+        placeholder="Search products by name, shop, seller...">
+    <button class="btn btn-primary-custom" onclick="loadProducts()">
+        <i class="bi bi-search me-1"></i> Search
+    </button>
+</div>
+
+<div class="row g-4" id="productsContainer">
+    <div class="spinner-custom" style="grid-column: 1/-1;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/products.js"></script>
+{% endblock %}
